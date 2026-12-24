@@ -1,9 +1,15 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from django.contrib import messages
 from .models import Article, Video
 from itertools import chain
 from .services.gemini import analyze_soil
+from django.http import JsonResponse
+import csv
+from pathlib import Path
+from django.conf import settings
+from .notebooks.linear_regression import predict_price
 
 # Create your views here.
 def index(request):
@@ -78,6 +84,57 @@ def question(request):
     return render(request, 'core/pages/question.html')
 
 def cow_calculator(request):
+    if request.method == "POST":
+        csv_file = Path(settings.BASE_DIR) / "core" / "data" / "cow_data.csv"
+
+        fields = [
+            "age",
+            "weight",
+            "height",
+            "breed",
+            "lactation",
+            "liter_per_day",
+            "lactation_state",
+            "pregnancy",
+            "use_purpose",
+            "health",
+            "condition",
+            "health_history",
+            "milk_quality",
+            "price"
+        ]
+
+        def calculate_cow_price():
+            # !!! JUST FOR TEST NO REAL PRICE CALCULATION !!!!!!!!!!!!!
+            price = 0.0
+            return price
+
+        row = {
+             field: request.POST.get(field) or "NULL"
+             for field in fields if field != "price"
+        }
+
+        ml_data = {
+            key: float(value) if value != "NULL" else -1
+            for key, value in row.items()
+        }
+
+        calculated_price = predict_price(ml_data)
+
+        row["price"] = calculated_price
+
+        with open(csv_file, "a", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fields)
+
+            if csv_file.stat().st_size == 0:
+                writer.writeheader()
+
+            writer.writerow(row)
+
+        messages.success(request, "ძროხის მონაცემები წარმატებით დაემატა!")
+
+        return redirect(request.path)
+    
     return render(request, 'core/pages/cow_evaluation.html')
 
 def soil_analyzer(request):
