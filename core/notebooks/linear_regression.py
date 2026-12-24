@@ -12,7 +12,7 @@ df.fillna(-1, inplace=True)
 X = df.drop(['price'], axis = 1)
 y = df['price']
 
-X_test, X_train, y_test, y_train = train_test_split(X, y, test_size=0.2, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 model = LinearRegression()
 model.fit(X_train, y_train)
 # y_pred = model.predict(X_test)
