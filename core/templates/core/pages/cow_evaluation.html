@@ -53,157 +53,160 @@
   <div class="calc-grid">
 
     <!-- FORM -->
-    <div class="form-panel">
+     <form method="post">
+      {% csrf_token %}
+      <div class="form-panel">
 
-      <div class="section-title">🐄 ძირითადი მონაცემები</div>
+        <div class="section-title">🐄 ძირითადი მონაცემები</div>
 
-      <div class="fields-grid">
+        <div class="fields-grid">
 
-        <div class="field">
-          <label>ასაკი <span class="tip">?<span class="tip-text">წლებში. 3-7 წელი ოპტიმალურია.</span></span></label>
-          <div class="input-wrap">
-            <input type="number" id="age" placeholder="4" min="0.5" max="20" step="0.5"/>
-            <span class="unit">წელი</span>
+          <div class="field">
+            <label>ასაკი <span class="tip">?<span class="tip-text">წლებში. 3-7 წელი ოპტიმალურია.</span></span></label>
+            <div class="input-wrap">
+              <input type="number" id="age" name="age" placeholder="4" min="0.5" max="20" step="0.5"/>
+              <span class="unit">წელი</span>
+            </div>
+            <span class="field-error">შეიყვანე 0.5–20 შორის</span>
           </div>
-          <span class="field-error">შეიყვანე 0.5–20 შორის</span>
+
+          <div class="field">
+            <label>წონა <span class="tip">?<span class="tip-text">ცოცხალი წონა კგ-ში</span></span></label>
+            <div class="input-wrap">
+              <input type="number" id="weight" name="weight" placeholder="450" min="100" max="900"/>
+              <span class="unit">კგ</span>
+            </div>
+            <span class="field-error">შეიყვანე 100–900 შორის</span>
+          </div>
+
+          <div class="field">
+            <label>სიმაღლე <span class="tip">?<span class="tip-text">კეფის სიმაღლე სმ-ში</span></span></label>
+            <div class="input-wrap">
+              <input type="number" id="height" name="height" placeholder="135" min="90" max="160"/>
+              <span class="unit">სმ</span>
+            </div>
+            <span class="field-error">შეიყვანე 90–160 შორის</span>
+          </div>
+
+          <div class="field">
+            <label>ჯიში</label>
+            <div class="input-wrap">
+              <select id="breed" name="breed">
+                <option value="">-- აირჩიე --</option>
+                <option value="0">სიმენტალი</option>
+                <option value="1">ჰოლშტეინი</option>
+                <option value="2">ყავისფერი შვეიცარიული</option>
+                <option value="3">ქართული მთის</option>
+                <option value="4">შერეული</option>
+                <option value="5">სხვა</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ლაქტაცია <span class="tip">?<span class="tip-text">რამდენჯერ გაუვლია მოწველა</span></span></label>
+            <div class="input-wrap">
+              <input type="number" id="lactation" name="lactation" placeholder="3" min="0" max="12"/>
+              <span class="unit">ჯერი</span>
+            </div>
+            <span class="field-error">შეიყვანე 0–12 შორის</span>
+          </div>
+
+          <div class="field">
+            <label>რძე / დღე <span class="tip">?<span class="tip-text">საშუალო დღიური წარმოება</span></span></label>
+            <div class="input-wrap">
+              <input type="number" id="milk" name="liter_per_day" placeholder="18" min="0" max="50"/>
+              <span class="unit">ლიტრი</span>
+            </div>
+            <span class="field-error">შეიყვანე 0–50 შორის</span>
+          </div>
+
+          <div class="field">
+            <label>ლაქტაციის სტადია <span class="tip">?<span class="tip-text">რამდენი თვე გავიდა მშობიარობის შემდეგ</span></span></label>
+            <div class="input-wrap">
+              <input type="number" id="lactStage" name="lactation_state" placeholder="3" min="0" max="12"/>
+              <span class="unit">თვე</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ორსულობა</label>
+            <div class="input-wrap">
+              <select id="pregnant" name="pregnancy">
+                <option value="0">არა</option>
+                <option value="1">დიახ — ადრეული (1-3 თვე)</option>
+                <option value="2">დიახ — შუა (4-6 თვე)</option>
+                <option value="3">დიახ — გვიანი (7+ თვე)</option>
+              </select>
+            </div>
+          </div>
+
         </div>
 
-        <div class="field">
-          <label>წონა <span class="tip">?<span class="tip-text">ცოცხალი წონა კგ-ში</span></span></label>
-          <div class="input-wrap">
-            <input type="number" id="weight" placeholder="450" min="100" max="900"/>
-            <span class="unit">კგ</span>
-          </div>
-          <span class="field-error">შეიყვანე 100–900 შორის</span>
-        </div>
+        <div class="section-title">🏷️ გამოყენების მიზანი</div>
 
-        <div class="field">
-          <label>სიმაღლე <span class="tip">?<span class="tip-text">კეფის სიმაღლე სმ-ში</span></span></label>
-          <div class="input-wrap">
-            <input type="number" id="height" placeholder="135" min="90" max="160"/>
-            <span class="unit">სმ</span>
-          </div>
-          <span class="field-error">შეიყვანე 90–160 შორის</span>
-        </div>
-
-        <div class="field">
-          <label>ჯიში</label>
-          <div class="input-wrap">
-            <select id="breed">
-              <option value="">-- აირჩიე --</option>
-              <option value="simmental">სიმენტალი</option>
-              <option value="holstein">ჰოლშტეინი</option>
-              <option value="brown_swiss">ყავისფერი შვეიცარიული</option>
-              <option value="georgian">ქართული მთის</option>
-              <option value="mixed">შერეული</option>
-            </select>
+        <div class="field full-width" style="margin-bottom:1.75rem">
+          <div class="radio-group">
+            <label><input type="radio" name="use_purpose" value="0" checked/><div class="radio-card"><span class="rc-icon">🥛</span><span class="rc-label">სარძეო</span></div></label>
+            <label><input type="radio" name="use_purpose" value="1"/><div class="radio-card"><span class="rc-icon">🥩</span><span class="rc-label">სასაკლაო</span></div></label>
+            <label><input type="radio" name="use_purpose" value="2"/><div class="radio-card"><span class="rc-icon">🐄</span><span class="rc-label">გამოსაყვანი</span></div></label>
+            <label><input type="radio" name="use_purpose" value="3"/><div class="radio-card"><span class="rc-icon">⚖️</span><span class="rc-label">შერეული</span></div></label>
           </div>
         </div>
 
-        <div class="field">
-          <label>ლაქტაცია <span class="tip">?<span class="tip-text">რამდენჯერ გაუვლია მოწველა</span></span></label>
-          <div class="input-wrap">
-            <input type="number" id="lactation" placeholder="3" min="0" max="12"/>
-            <span class="unit">ჯერი</span>
+        <div class="section-title">❤️ ჯანმრთელობა და მდგომარეობა</div>
+
+        <div class="fields-grid">
+          <div class="field full-width">
+            <label>ჯანმრთელობის ზოგადი შეფასება <span class="tip">?<span class="tip-text">1=ძალიან ცუდი, 10=შესანიშნავი</span></span></label>
+            <div class="slider-wrap">
+              <input type="range" id="health" name="health" min="1" max="10" value="7" oninput="updateSlider(this)"/>
+              <div class="slider-labels"><span>ცუდი</span><span>საშ.</span><span>შესანიშნავი</span></div>
+              <div class="slider-val" id="healthVal">7 / 10</div>
+            </div>
           </div>
-          <span class="field-error">შეიყვანე 0–12 შორის</span>
+
+          <div class="field full-width">
+            <label>სხეულის მდგომარეობის ქულა (BCS) <span class="tip">?<span class="tip-text">1=გამხდარი, 5=სქელი. ოპტიმ: 3-3.5</span></span></label>
+            <div class="slider-wrap">
+              <input type="range" id="bcs" name="condition" min="1" max="5" value="3" step="0.5" oninput="updateSlider(this)"/>
+              <div class="slider-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+              <div class="slider-val" id="bcsVal">3.0 / 5</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ჯანმრთელობის ისტორია</label>
+            <div class="input-wrap">
+              <select id="healthHistory" name="health_history">
+                <option value="0">პრობლემა არ ყოფილა</option>
+                <option value="1">მცირე დაავადება (1-2 ჯ.)</option>
+                <option value="2">მასტიტი ყოფილა</option>
+                <option value="3">სერიოზული დაავადება</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ტიტრი (რძის ხარისხი)</label>
+            <div class="input-wrap">
+              <select id="milkQuality" name="milk_quality">
+                <option value="0">პრემიუმი</option>
+                <option value="1">სტანდარტი</option>
+                <option value="2">დაბალი</option>
+              </select>
+            </div>
+          </div>
         </div>
 
-        <div class="field">
-          <label>რძე / დღე <span class="tip">?<span class="tip-text">საშუალო დღიური წარმოება</span></span></label>
-          <div class="input-wrap">
-            <input type="number" id="milk" placeholder="18" min="0" max="50"/>
-            <span class="unit">ლიტრი</span>
-          </div>
-          <span class="field-error">შეიყვანე 0–50 შორის</span>
-        </div>
-
-        <div class="field">
-          <label>ლაქტაციის სტადია <span class="tip">?<span class="tip-text">რამდენი თვე გავიდა მშობიარობის შემდეგ</span></span></label>
-          <div class="input-wrap">
-            <input type="number" id="lactStage" placeholder="3" min="0" max="12"/>
-            <span class="unit">თვე</span>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>ორსულობა</label>
-          <div class="input-wrap">
-            <select id="pregnant">
-              <option value="no">არა</option>
-              <option value="early">დიახ — ადრეული (1-3 თვე)</option>
-              <option value="mid">დიახ — შუა (4-6 თვე)</option>
-              <option value="late">დიახ — გვიანი (7+ თვე)</option>
-            </select>
-          </div>
-        </div>
+        <button class="calc-btn" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          ფასის გამოთვლა
+        </button>
+        <button class="reset-btn" onclick="resetForm()">ყველა მნიშვნელობის გასუფთავება</button>
 
       </div>
-
-      <div class="section-title">🏷️ გამოყენების მიზანი</div>
-
-      <div class="field full-width" style="margin-bottom:1.75rem">
-        <div class="radio-group">
-          <label><input type="radio" name="purpose" value="dairy" checked/><div class="radio-card"><span class="rc-icon">🥛</span><span class="rc-label">სარძეო</span></div></label>
-          <label><input type="radio" name="purpose" value="meat"/><div class="radio-card"><span class="rc-icon">🥩</span><span class="rc-label">სასაკლაო</span></div></label>
-          <label><input type="radio" name="purpose" value="breeding"/><div class="radio-card"><span class="rc-icon">🐄</span><span class="rc-label">გამოსაყვანი</span></div></label>
-          <label><input type="radio" name="purpose" value="mixed"/><div class="radio-card"><span class="rc-icon">⚖️</span><span class="rc-label">შერეული</span></div></label>
-        </div>
-      </div>
-
-      <div class="section-title">❤️ ჯანმრთელობა და მდგომარეობა</div>
-
-      <div class="fields-grid">
-        <div class="field full-width">
-          <label>ჯანმრთელობის ზოგადი შეფასება <span class="tip">?<span class="tip-text">1=ძალიან ცუდი, 10=შესანიშნავი</span></span></label>
-          <div class="slider-wrap">
-            <input type="range" id="health" min="1" max="10" value="7" oninput="updateSlider(this)"/>
-            <div class="slider-labels"><span>ცუდი</span><span>საშ.</span><span>შესანიშნავი</span></div>
-            <div class="slider-val" id="healthVal">7 / 10</div>
-          </div>
-        </div>
-
-        <div class="field full-width">
-          <label>სხეულის მდგომარეობის ქულა (BCS) <span class="tip">?<span class="tip-text">1=გამხდარი, 5=სქელი. ოპტიმ: 3-3.5</span></span></label>
-          <div class="slider-wrap">
-            <input type="range" id="bcs" min="1" max="5" value="3" step="0.5" oninput="updateSlider(this)"/>
-            <div class="slider-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-            <div class="slider-val" id="bcsVal">3.0 / 5</div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>ჯანმრთელობის ისტორია</label>
-          <div class="input-wrap">
-            <select id="healthHistory">
-              <option value="clean">პრობლემა არ ყოფილა</option>
-              <option value="minor">მცირე დაავადება (1-2 ჯ.)</option>
-              <option value="mastitis">მასტიტი ყოფილა</option>
-              <option value="major">სერიოზული დაავადება</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>ტიტრი (რძის ხარისხი)</label>
-          <div class="input-wrap">
-            <select id="milkQuality">
-              <option value="premium">პრემიუმი</option>
-              <option value="standard">სტანდარტი</option>
-              <option value="low">დაბალი</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <button class="calc-btn" onclick="calculate()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        ფასის გამოთვლა
-      </button>
-      <button class="reset-btn" onclick="resetForm()">ყველა მნიშვნელობის გასუფთავება</button>
-
-    </div>
-
+     </form>
     <!-- RESULT -->
     <div class="result-panel" id="resultPanel">
       <div class="result-card empty" id="emptyState">
@@ -298,7 +301,11 @@
   </div>
 </div>
 
-
+<script>
+  function calculate() {
+    
+  }
+</script>
 
 </body>
 </html>
