@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import matplotlib as plt
@@ -6,7 +8,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
 
-df = pd.read_csv('/home/lashvarda/Desktop/personal-projects/AgroCodna/core/data/cow_data.csv')
+# core/data/cow_data.csv, found relative to this file so it works on any machine
+CSV_FILE = Path(__file__).resolve().parent.parent / 'data' / 'cow_data.csv'
+
+df = pd.read_csv(CSV_FILE)
 df.fillna(-1, inplace=True)
 
 X = df.drop(['price'], axis = 1)
