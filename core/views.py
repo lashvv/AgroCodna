@@ -133,9 +133,15 @@ def cow_calculator(request):
 
         messages.success(request, "ძროხის მონაცემები წარმატებით დაემატა!")
 
+        # Keep the price for the page we redirect to
+        request.session["cow_price"] = calculated_price
+
         return redirect(request.path)
-    
-    return render(request, 'core/pages/cow_evaluation.html')
+
+    # pop: show the price once, so a later visit starts with an empty card
+    price = request.session.pop("cow_price", None)
+
+    return render(request, 'core/pages/cow_evaluation.html', {"price": price})
 
 def soil_analyzer(request):
     context = {}
