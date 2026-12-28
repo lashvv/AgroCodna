@@ -24,6 +24,7 @@ staticfiles/
 
 media/
 
-core/data/
+core/data/*
+!core/data/cow_data.csv
 
 core/notebooks/test_notebook.py
